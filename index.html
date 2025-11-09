@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HACKIUM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Video fondo-->
+    <video autoplay muted loop id="bg-video">
+      <source src="video/ispalazone.mp4" type="video/mp4" />
+      Tu navegador no soporta videos de fondo.
+    </video>
+
+    <!-- Overlay grisáceo -->
+    <div id="video-overlay"></div>
+
+    <!-- Overlay para efecto parpadeo -->
+    <div id="flash-overlay"></div>
+
+    <!-- Imagen que aparece en el centro al parpadear -->
+    <img src="fotos/bebe.jpeg" alt="Alerta" id="flash-image" />
+
+    <!-- Video izquierda para no perder atención-->
+    <!--<video autoplay muted loop id="corner-video-left">
+      
+    <source src="https://www.youtube.com/watch?v=qVqDnSjjklQ" type="video/mp4">
+    Tu navegador no soporta videos.
+    </video>-->
+
+    <iframe
+      id="corner-video-right"
+      src="https://www.youtube.com/embed/qVqDnSjjklQ?si=72Lu4AkmPRnhocHz?autoplay=1"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+
+    <!-- Video derecha para no perder atención-->
+    <!-- <video autoplay muted loop id="corner-video-right">
+    <source src="video/indioscasa.mp4" type="video/mp4">
+    Tu navegador no soporta videos.
+    </video>-->
+
+    <iframe
+      id="corner-video-left"
+      autoplay
+      src="https://www.youtube.com/embed/QPW3XwBoQlw?si=RWpFg1JvVhL2llMM?autoplay=1"
+      title="YouTube video player"
+      frameborder="0"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+
+    <h1 class="titulo">HACKIUM</h1>
+    <h3 class="lema">𝕿𝖍𝖎𝖓𝐤 𝕯𝖎𝖋𝖋𝖊𝖗𝖊𝖓𝖙</h3>
+    <div class="section-nombres">
+      <ul>
+        <li>Wolframio</li>
+        <li>Ruterfodio</li>
+        <li>Hashio</li>
+        <li>OGanesón</li>
+        <li>Cryptonio</li>
+      </ul>
+    </div>
+
+    <div class="section-info"></div>
+    <a
+      href="http://efrenvaron.es/H1.mp4"
+      target="_blank"
+      id="floating-link"
+    >
+      <img src="fotos/h_de_hackium.jpg" alt="Logo" id="floating-image" />
+    </a>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </body>
+</html>

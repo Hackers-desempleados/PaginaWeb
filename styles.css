@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Video de fondo */
+#bg-video {
+  position: fixed;   
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  z-index: -1;       /* detrás de todo el contenido */
+}
+
+/* Overlay gris semi-transparente */
+#video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 12, 12, 0.548);
+  z-index: -1; /* encima del video, debajo del contenido */
+}
+
+#corner-video-left {
+  position: fixed;
+  top: 15px;
+  left: 50px;
+  width: 230px;     
+  height: 300px;     
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  z-index: 5;        
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+  opacity: 0.9;      
+  transition: all 0.3s ease;
+}
+
+#corner-video-right {
+  position: fixed;
+  top: 50px;
+  width: 400px;
+  right: 50px;
+  height: 200px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  z-index: 5;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+#floating-image {
+  position: fixed;
+  bottom: 15px;       /* distancia del borde inferior */
+  right: 15px;        /* distancia del borde derecho */
+  width: 250px;       /* tamaño de la imagen */
+  height: auto;
+  border-radius: 10px; /* opcional, esquinas redondeadas */
+  box-shadow: 0 0 15px rgba(0,255,0,0.5);
+  z-index: 5;         /* por delante del fondo */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+#flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white; /* color del flash */
+  opacity: 0;
+  pointer-events: none;   /* no bloquea clicks */
+  z-index: 10;            /* encima de todo */
+  transition: opacity 0.1s ease-in-out;
+}
+
+#flash-image {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centro exacto */
+  width: 300px;      /* tamaño de la imagen */
+  height: auto;
+  opacity: 0;        /* invisible por defecto */
+  z-index: 15;       /* encima de todo */
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  animation: spin 0.75s linear infinite;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* --- Layout principal con Grid --- */
+body {
+    display: grid;
+    grid-template-rows: auto;      
+    grid-template-columns: 300px 1fr;  
+    gap: 8px;                        
+    align-items: start;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.titulo {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 70px;
+  margin: 10px 0 0 0;
+  background: linear-gradient(
+    90deg,
+    #ff0057,
+    #ff7b00,
+    #ffee00,
+    #00ff0d,
+    #00e5ff,
+    #002bff,
+    #ff00f2,
+    #ff0057
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: colorFlow 8s ease infinite;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+
+/* Animación*/
+@keyframes colorFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+.lema {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 55px;
+    margin: 0 0 5px 0; 
+    color: white;
+}
+
+/* sección nombres: columna izquierda */
+.section-nombres {
+    grid-column: 1 / 2;
+    margin-left: 20px; 
+    margin-top: 0px;
+}
+
+/* lista vertical de los nombres */
+.section-nombres ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.section-nombres li {
+    font-size: 24px;
+    display: inline-block;   
+    border: 3px solid #0f0;
+    padding: 6px 12px;
+    cursor: pointer;
+    user-select: none;
+    color: white;
+    background-color: black;
+}
+
+.section-nombres li.active {
+  background-color: rgba(0, 255, 0, 0.12);
+  border-color: #00ff00;
+}
+
+/* sección información, columna derecha */
+.section-info {
+    grid-column: 2 / 3;
+    margin: 0 20px 0 0; 
+    padding: 16px;
+    min-height: 250px;
+    border-left: 2px dashed rgba(255,255,255,0.05); 
+    background: rgba(0,0,0,0.2);
+    color: #bfffbf;
+}
+
+/* Contenedor de la info */
+.info-contenedor {
+    display: flex;
+    gap: 20px;              
+    padding: 10px;
+    background: rgba(0,0,0,0.25);  
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* Imagen a la izquierda */
+.info-imagen img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #0f0; 
+}
+
+/* Datos a la derecha */
+.info-datos p {
+    margin: 5px 0;
+    color: #bfffbf;
+    font-size: 18px;
+}
+
